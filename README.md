@@ -12,6 +12,13 @@ npm start
 npm test
 ```
 
+If Docker is installed, the same prototype can run in a container:
+
+```bash
+docker build -t cardiorisk-cds .
+docker run --rm -p 3000:3000 cardiorisk-cds
+```
+
 ## Using the application
 
 1. Read the Academic prototype notice before entering values. Use fictional/example values only.
@@ -74,6 +81,7 @@ Lowering a threshold can reduce misses while increasing false alarms. This demo 
 ## Files
 
 - `server.js`: HTTP routes, defensive validation, and illustrative score.
+- `Dockerfile`: production container for the stateless Node app (`/health` readiness route).
 - `public/`: responsive UI, client behavior, and route manifest.
 - `ml/train_model.py`: optional leakage-aware scikit-learn training demonstration.
 - `tests/`: unit and HTTP API tests.
