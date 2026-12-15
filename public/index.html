@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ee">
+  <meta name="description" content="Educational cardiovascular screening prototype demonstrating form validation, standardization, and decision-threshold concepts. Not for clinical use.">
+  <title>CardioRisk CDS — Academic Prototype</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="notice" role="note" aria-label="Academic prototype notice">
+    <span class="notice-mark" aria-hidden="true">!</span>
+    <div><strong>Academic prototype only</strong><span>Scores are illustrative—not medical advice, diagnosis, treatment, or a clinically validated tool.</span></div>
+    <a href="#methodology">How this demo works <span aria-hidden="true">↗</span></a>
+  </div>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="CardioRisk CDS home">
+      <span class="brand-mark" aria-hidden="true"><span>CR</span><i></i></span>
+      <span class="brand-copy"><strong>CARDIORISK</strong><small>CLINICAL DECISION SUPPORT · ACADEMIC LAB</small></span>
+    </a>
+    <nav aria-label="Main navigation"><a class="active" href="#workspace">Risk workspace</a><a href="#methodology">Methodology</a><a href="#guide">User guide</a></nav>
+    <div class="privacy-pill"><span class="privacy-dot"></span> NO DATA SAVED</div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> JAIN UNIVERSITY · CSE (GENERATIVE AI)</p>
+        <h1 id="page-title">CardioRisk <em>CDS</em></h1>
+        <p class="intro-text">An inspectable screening-model sandbox for exploring structured inputs, standardization, and decision thresholds.</p>
+      </div>
+      <div class="version-stamp"><span class="stamp-icon" aria-hidden="true">✳</span><span>STUDENT PROTOTYPE<strong>DEMO MODEL · v0.1</strong></span></div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="Risk assessment workspace">
+      <div class="intake-column">
+        <div class="section-heading"><div><p class="eyebrow">01 / INTAKE</p><h2>Screening profile</h2></div><span class="required-note"><b>*</b> Required</span></div>
+        <div class="preset-row" aria-label="Example scenarios">
+          <span class="preset-label">TRY AN EXAMPLE</span>
+          <button class="preset preset-low" type="button" data-preset="low"><span aria-hidden="true">↘</span> Low-risk example</button>
+          <button class="preset preset-high" type="button" data-preset="high"><span aria-hidden="true">↗</span> High-risk example</button>
+        </div>
+        <form id="risk-form" novalidate>
+          <fieldset class="domain-card">
+            <legend><span class="domain-num">A</span><span><strong>Demographic &amp; hemodynamic</strong><small>Baseline profile and resting measures</small></span></legend>
+            <div class="field-grid two">
+              <label class="field" for="age"><span>Age <b>*</b></span><span class="control"><input id="age" name="age" type="number" min="18" max="100" step="1" placeholder="e.g. 54" required><span class="unit">years</span></span><small>18–100 years</small><span class="field-error" id="error-age" aria-live="polite"></span></label>
+              <label class="field" for="sex"><span>Sex <b>*</b></span><select id="sex" name="sex" required><option value="">Select category</option><option value="0">Female</option><option value="1">Male</option></select><small>Dataset category mapping</small><span class="field-error" id="error-sex" aria-live="polite"></span></label>
+              <label class="field" for="trestbps"><span>Resting blood pressure <b>*</b></span><span class="control"><input id="trestbps" name="trestbps" type="number" min="60" max="250" step="1" placeholder="e.g. 130" required><span class="unit">mm Hg</span></span><small>60–250 mm Hg</small><span class="field-error" id="error-trestbps" aria-live="polite"></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="domain-card">
+            <legend><span class="domain-num">B</span><span><strong>Lipid &amp; metabolic indicators</strong><small>Laboratory-style variables</small></span></legend>
+            <div class="field-grid two">
+              <label class="field" for="chol"><span>Serum cholesterol <b>*</b></span><span class="control"><input id="chol" name="chol" type="number" min="80" max="700" step="1" placeholder="e.g. 240" required><span class="unit">mg/dL</span></span><small>80–700 mg/dL</small><span class="field-error" id="error-chol" aria-live="polite"></span></label>
+              <label class="field" for="fbs"><span>Fasting blood sugar &gt;120 mg/dL <b>*</b></span><select id="fbs" name="fbs" required><option value="">Select category</option><option value="0">No</option><option value="1">Yes</option></select><small>Binary threshold flag</small><span class="field-error" id="error-fbs" aria-live="polite"></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="domain-card">
+            <legend><span class="domain-num">C</span><span><strong>Cardiac &amp; exercise stress</strong><small>Symptoms, ECG categories, and exercise measures</small></span></legend>
+            <div class="field-grid two">
+              <label class="field" for="cp"><span>Chest pain type <b>*</b></span><select id="cp" name="cp" required><option value="">Select category</option><option value="1">Typical angina</option><option value="2">Atypical angina</option><option value="3">Non-anginal pain</option><option value="4">Asymptomatic</option></select><small>Cleveland schema: 1–4</small><span class="field-error" id="error-cp" aria-live="polite"></span></label>
+              <label class="field" for="restecg"><span>Resting ECG result <b>*</b></span><select id="restecg" name="restecg" required><option value="">Select category</option><option value="0">Normal</option><option value="1">ST–T wave abnormality</option><option value="2">Left ventricular hypertrophy</option></select><small>Cleveland schema: 0–2</small><span class="field-error" id="error-restecg" aria-live="polite"></span></label>
+              <label class="field" for="thalach"><span>Maximum heart rate <b>*</b></span><span class="control"><input id="thalach" name="thalach" type="number" min="40" max="250" step="1" placeholder="e.g. 150" required><span class="unit">bpm</span></span><small>40–250 bpm</small><span class="field-error" id="error-thalach" aria-live="polite"></span></label>
+              <label class="field" for="exang"><span>Exercise-induced angina <b>*</b></span><select id="exang" name="exang" required><option value="">Select category</option><option value="0">No</option><option value="1">Yes</option></select><small>Binary category</small><span class="field-error" id="error-exang" aria-live="polite"></span></label>
+              <label class="field" for="oldpeak"><span>Exercise ST depression <b>*</b></span><span class="control"><input id="oldpeak" name="oldpeak" type="number" min="0" max="10" step="0.1" placeholder="e.g. 1.0" required><span class="unit">mm</span></span><small>0–10 mm</small><span class="field-error" id="error-oldpeak" aria-live="polite"></span></label>
+              <label class="field" for="slope"><span>Peak exercise ST slope <b>*</b></span><select id="slope" name="slope" required><option value="">Select category</option><option value="1">Upsloping</option><option value="2">Flat</option><option value="3">Downsloping</option></select><small>Cleveland schema: 1–3</small><span class="field-error" id="error-slope" aria-live="polite"></span></label>
+              <label class="field" for="ca"><span>Major vessels colored <b>*</b></span><select id="ca" name="ca" required><option value="">Select count</option><option value="0">0 vessels</option><option value="1">1 vessel</option><option value="2">2 vessels</option><option value="3">3 vessels</option></select><small>Discrete count: 0–3</small><span class="field-error" id="error-ca" aria-live="polite"></span></label>
+              <label class="field" for="thal"><span>Thal / perfusion category <b>*</b></span><select id="thal" name="thal" required><option value="">Select category</option><option value="3">Normal perfusion</option><option value="6">Fixed defect</option><option value="7">Reversible defect</option></select><small>Legacy dataset categories: 3, 6, 7</small><span class="field-error" id="error-thal" aria-live="polite"></span></label>
+            </div>
+          </fieldset>
+          <div class="form-error" id="form-error" role="alert" hidden></div>
+          <div class="form-actions"><button class="button-primary" type="submit"><span class="button-icon" aria-hidden="true">↗</span> Run demo inference</button><button class="button-quiet" id="reset-form" type="button">Reset form</button><span class="form-footnote">13 fields · No values are stored</span></div>
+        </form>
+      </div>
+
+      <aside class="results-column" aria-label="Illustrative inference results">
+        <div class="result-topline"><span class="eyebrow">02 / LIVE DEMONSTRATION</span><span class="model-tag"><i></i> DEMO MODEL</span></div>
+        <div class="result-card" aria-live="polite" aria-atomic="false">
+          <div class="result-heading"><div><span class="card-kicker">PREDICTED DEMO TIER</span><h2 id="tier-label">Awaiting inputs</h2></div><span class="tier-mark" id="tier-mark" aria-hidden="true">—</span></div>
+          <div class="score-row"><div><span class="card-kicker">ILLUSTRATIVE SCORE</span><div class="score-number"><span id="probability">—</span><small>%</small></div></div><span class="score-caption">not a calibrated<br>clinical probability</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Illustrative score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="score-progress"><span id="score-bar"></span><i id="threshold-tick" aria-hidden="true"></i></div>
+          <div class="scale-labels"><span>0%</span><span>DEMO SCORE</span><span>100%</span></div>
+          <div class="threshold-box"><div class="threshold-head"><label for="threshold"><span class="threshold-icon" aria-hidden="true">τ</span> Decision threshold</label><output id="threshold-value" for="threshold">0.50</output></div><input id="threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.50" aria-describedby="threshold-help"><div class="threshold-extremes"><span>More inclusive</span><span>More selective</span></div><p id="threshold-help">Lower cutoffs label more examples “elevated,” which may raise sensitivity while reducing specificity. This single-case demo cannot measure either.</p></div>
+          <div class="result-note" id="result-note"><span class="note-icon" aria-hidden="true">i</span><span>Choose a fictional preset or complete all fields, then run the demonstration.</span></div>
+          <div class="pipeline-line"><span>ACTIVE PIPELINE</span><strong>Demo formula <b>→</b> threshold rule</strong></div>
+        </div>
+        <section class="audit-card" aria-labelledby="audit-title"><div class="audit-heading"><span class="audit-icon" aria-hidden="true">z</span><div><span class="card-kicker">TRANSFORMATION CHECK</span><h3 id="audit-title">Z-score audit</h3></div><span class="audit-state" id="audit-state">NO RUN</span></div><p class="audit-explainer">Teaching reference constants only; these are not fitted training-set statistics.</p><div class="z-list" id="z-list"><div class="z-placeholder">Run a demonstration to inspect standardized values.</div></div><div class="equation">z = (x − μ) / σ <span>approximate demo references</span></div></section>
+        <div class="privacy-card"><span class="privacy-shield" aria-hidden="true">✓</span><p><strong>Stateless by design</strong><span>Inputs stay in this session only. The prototype does not save request data.</span></p></div>
+      </aside>
+    </section>
+
+    <section class="methodology" id="methodology">
+      <div class="method-heading"><div><p class="eyebrow">03 / UNDER THE HOOD</p><h2>Methodology &amp; evaluation</h2></div><p>A teaching reference for the intended model workflow—not a claim about the demo score above.</p></div>
+      <div class="method-grid">
+        <article class="method-card"><span class="method-index">01 · PREPROCESS</span><h3>Fit on training data only</h3><p>For a real experiment, learn imputation, categorical encoding, and Z-score μ/σ inside each training fold. Apply <em>transform</em> only to its held-out fold to avoid leakage.</p><div class="mini-code">z = (x − μ<sub>train</sub>) / σ<sub>train</sub></div></article>
+        <article class="method-card"><span class="method-index">02 · CLASSIFY</span><h3>Regularized logistic model</h3><p>An L2-regularized Logistic Regression can map processed features through a sigmoid. A Random Forest can be compared as an ensemble baseline; neither is fitted in this prototype.</p><div class="mini-code">p = σ(wᵀz + b)</div></article>
+        <article class="method-card"><span class="method-index">03 · EVALUATE</span><h3>Look beyond accuracy</h3><p>Use stratified holdout evaluation and stratified k-fold cross-validation. Report recall/sensitivity, specificity, precision, F1, ROC-AUC, and uncertainty for the chosen dataset.</p><div class="mini-code">No cohort metrics are available here.</div></article>
+      </div>
+      <div class="matrix-panel"><div class="matrix-copy"><span class="method-index">SCREENING TRADE-OFF</span><h3>False negatives matter</h3><p>A lower cutoff may catch more positives but can increase false positives. The appropriate balance depends on the intended setting and evidence—not on this demo.</p></div><div class="matrix" role="table" aria-label="Confusion matrix concept"><div class="matrix-cell matrix-empty" role="columnheader"></div><div class="matrix-cell matrix-colhead" role="columnheader">Predicted +</div><div class="matrix-cell matrix-colhead" role="columnheader">Predicted −</div><div class="matrix-cell matrix-rowhead" role="rowheader">Actual +</div><div class="matrix-cell matrix-tp" role="cell"><strong>TP</strong><span>Detected</span></div><div class="matrix-cell matrix-fn" role="cell"><strong>FN</strong><span>Missed case</span></div><div class="matrix-cell matrix-rowhead" role="rowheader">Actual −</div><div class="matrix-cell matrix-fp" role="cell"><strong>FP</strong><span>False alarm</span></div><div class="matrix-cell matrix-tn" role="cell"><strong>TN</strong><span>Correct negative</span></div></div></div>
+      <div class="future-row"><span class="future-label">POSSIBLE NEXT STEPS</span><span>SHAP / LIME explanations</span><span>Platt / isotonic calibration</span><span>Guardrailed summaries</span><span>FHIR / wearable data</span></div>
+    </section>
+
+    <section class="guide-section" id="guide">
+      <div class="guide-title"><p class="eyebrow">04 / QUICK START</p><h2>Student user guide</h2><p>Use fictional/example values to explore the interface and model concepts.</p></div>
+      <div class="guide-steps"><article><span>1</span><div><strong>Choose an example</strong><p>Select a low- or high-risk fictional preset, or fill all 13 input fields.</p></div></article><article><span>2</span><div><strong>Run the demo</strong><p>Review the score and its corresponding label at the current threshold. It is illustrative only.</p></div></article><article><span>3</span><div><strong>Explore the cutoff</strong><p>Move τ and watch the label change; the score stays the same. No recall metric is estimated here.</p></div></article><article><span>4</span><div><strong>Inspect &amp; reset</strong><p>Review approximate Z-scores and preprocessing notes. Reset clears all visible values and results.</p></div></article></div>
+      <div class="guide-foot"><span>LOCAL RUN</span><code>npm start</code><span class="guide-dot">·</span><span>TESTS</span><code>npm test</code><span class="guide-dot">·</span><a href="/README.md">Full setup &amp; data dictionary ↗</a></div>
+    </section>
+  </main>
+  <footer><div class="footer-brand"><span class="footer-monogram">CR</span><span>CARDIORISK CDS <small>ACADEMIC PROOF OF CONCEPT</small></span></div><p>Department of Computer Science &amp; Engineering (Generative AI)<br>JAIN (Deemed-to-be) University</p><p class="team">PROJECT TEAM<br>Nitesh M · Sanjay N S · Mukeshwaran · Nissi Raj</p><p class="footer-caution">Not for clinical use.<br>No diagnosis or treatment guidance.</p></footer>
+</body>
+</html>

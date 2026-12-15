@@ -1,0 +1,12 @@
+{
+  "name": "cardiorisk-cds-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Educational, stateless cardiovascular screening prototype; illustrative, not clinical.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
