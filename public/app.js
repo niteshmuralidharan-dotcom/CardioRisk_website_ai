@@ -109,5 +109,131 @@
     $('#z-list').innerHTML = '<div class="z-placeholder">Run a demonstration to inspect standardized values.</div>';
     threshold.value = '0.50'; updateThreshold();
   });
+
+  function initEcgSimulator() {
+    const canvas = $('#ecg-canvas');
+    const rateSlider = $('#heart-rate-slider');
+    const rateDisplay = $('#heart-rate-display');
+    const rateValue = $('#heart-rate-value');
+    const toggle = $('#ecg-toggle');
+    const toggleLabel = $('#ecg-toggle-label');
+    const toggleIcon = $('#ecg-toggle-icon');
+    if (!canvas || !window.CardioRiskWaveform) return;
+
+    const ctx = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sim = { bpm: Number(rateSlider.value), elapsed: 0, running: !reducedMotion.matches, lastFrame: null, frame: null, width: 0, height: 0 };
+    const waveform = window.CardioRiskWaveform;
+
+    function resize() {
+      const box = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (!box.width || !box.height) return;
+      sim.width = box.width;
+      sim.height = box.height;
+      canvas.width = Math.round(box.width * dpr);
+      canvas.height = Math.round(box.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function draw() {
+      const width = sim.width;
+      const height = sim.height;
+      if (!width || !height) return;
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#fffdfa';
+      ctx.fillRect(0, 0, width, height);
+
+      for (let x = 0; x <= width; x += 20) {
+        ctx.beginPath();
+        ctx.strokeStyle = x % 100 === 0 ? '#ead9d5' : '#f2e9e5';
+        ctx.lineWidth = x % 100 === 0 ? 1 : 0.6;
+        ctx.moveTo(Math.round(x) + 0.5, 0);
+        ctx.lineTo(Math.round(x) + 0.5, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y <= height; y += 20) {
+        ctx.beginPath();
+        ctx.strokeStyle = y % 100 === 0 ? '#ead9d5' : '#f2e9e5';
+        ctx.lineWidth = y % 100 === 0 ? 1 : 0.6;
+        ctx.moveTo(0, Math.round(y) + 0.5);
+        ctx.lineTo(width, Math.round(y) + 0.5);
+        ctx.stroke();
+      }
+
+      const secondsVisible = 5;
+      const pixelsPerSecond = width / secondsVisible;
+      const baseline = height * 0.56;
+      const amplitude = height * 0.30;
+      ctx.beginPath();
+      for (let x = 0; x <= width; x += 1.5) {
+        const pointTime = sim.elapsed - (width - x) / pixelsPerSecond;
+        const phase = waveform.phaseAtSeconds(pointTime, sim.bpm);
+        const y = baseline - waveform.amplitudeAtPhase(phase) * amplitude;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = '#8b3949';
+      ctx.lineWidth = 2.1;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(118,44,61,.12)';
+      ctx.shadowBlur = 3;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.arc(width - 3, baseline - waveform.amplitudeAtPhase(waveform.phaseAtSeconds(sim.elapsed, sim.bpm)) * amplitude, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#762c3d';
+      ctx.fill();
+    }
+
+    function animate(now) {
+      if (!sim.running) return;
+      if (sim.lastFrame !== null) sim.elapsed += Math.min((now - sim.lastFrame) / 1000, 0.05);
+      sim.lastFrame = now;
+      draw();
+      sim.frame = window.requestAnimationFrame(animate);
+    }
+
+    function setRunning(running) {
+      sim.running = running;
+      toggle.setAttribute('aria-pressed', String(running));
+      toggleLabel.textContent = running ? 'Pause simulation' : 'Resume simulation';
+      toggleIcon.textContent = running ? 'Ⅱ' : '▶';
+      sim.lastFrame = null;
+      if (running && sim.frame === null) sim.frame = window.requestAnimationFrame((now) => { sim.frame = null; animate(now); });
+      if (!running) {
+        if (sim.frame !== null) window.cancelAnimationFrame(sim.frame);
+        sim.frame = null;
+        draw();
+      }
+    }
+
+    rateSlider.addEventListener('input', () => {
+      sim.bpm = Number(rateSlider.value);
+      rateDisplay.value = String(sim.bpm);
+      rateDisplay.textContent = String(sim.bpm);
+      rateValue.value = `${sim.bpm} BPM`;
+      rateValue.textContent = `${sim.bpm} BPM`;
+      draw();
+    });
+    toggle.addEventListener('click', () => setRunning(!sim.running));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && sim.frame !== null) {
+        window.cancelAnimationFrame(sim.frame);
+        sim.frame = null;
+        sim.lastFrame = null;
+      } else if (!document.hidden && sim.running && sim.frame === null) {
+        sim.frame = window.requestAnimationFrame((now) => { sim.frame = null; animate(now); });
+      }
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener('resize', resize);
+    resize();
+    setRunning(sim.running);
+  }
+
   updateThreshold();
+  initEcgSimulator();
 })();

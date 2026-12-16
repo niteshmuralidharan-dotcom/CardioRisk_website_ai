@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createServer, validatePayload, calculateDemo } = require('../server');
+const { amplitudeAtPhase, phaseAtSeconds } = require('../public/ecg-waveform');
 
 const sample = { age: 52, sex: 0, trestbps: 124, chol: 220, fbs: 0, cp: 2,
   restecg: 0, thalach: 158, exang: 0, oldpeak: 0.5, slope: 1, ca: 0, thal: 3 };
@@ -28,6 +29,13 @@ test('demo score is bounded, explicitly illustrative, deterministic, and z-audit
   assert.equal(a.tier, a.probability >= 0.5 ? 'elevated' : 'lower');
   assert.deepEqual(Object.keys(a.zScores).sort(), ['age', 'chol', 'oldpeak', 'thalach', 'trestbps'].sort());
 });
+test('synthetic ECG cycle has a QRS peak and rate-dependent repeat timing', () => {
+  assert.ok(amplitudeAtPhase(0.375) > amplitudeAtPhase(0.2));
+  assert.ok(amplitudeAtPhase(0.375) > amplitudeAtPhase(0.65));
+  assert.equal(phaseAtSeconds(60, 60), 0);
+  assert.equal(phaseAtSeconds(30, 120), 0);
+  assert.ok(Math.abs(phaseAtSeconds(0.5, 60) - 0.5) < 1e-10);
+});
 test('HTTP POST /predict validates payload and returns no-store demo response', async (t) => {
   const server = createServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -42,4 +50,7 @@ test('HTTP POST /predict validates payload and returns no-store demo response', 
   assert.ok((await bad.json()).fields.trestbps);
   const health = await fetch(`${base}/health`);
   assert.deepEqual(await health.json(), { ok: true, storage: 'none' });
+  const waveform = await fetch(`${base}/ecg-waveform.js`);
+  assert.equal(waveform.status, 200);
+  assert.match(await waveform.text(), /amplitudeAtPhase/);
 });

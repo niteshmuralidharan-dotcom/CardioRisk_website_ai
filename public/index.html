@@ -7,6 +7,7 @@
   <meta name="description" content="Educational cardiovascular screening prototype demonstrating form validation, standardization, and decision-threshold concepts. Not for clinical use.">
   <title>CardioRisk CDS — Academic Prototype</title>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/ecg-waveform.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -20,7 +21,7 @@
       <span class="brand-mark" aria-hidden="true"><span>CR</span><i></i></span>
       <span class="brand-copy"><strong>CARDIORISK</strong><small>CLINICAL DECISION SUPPORT · ACADEMIC LAB</small></span>
     </a>
-    <nav aria-label="Main navigation"><a class="active" href="#workspace">Risk workspace</a><a href="#methodology">Methodology</a><a href="#guide">User guide</a></nav>
+    <nav aria-label="Main navigation"><a class="active" href="#workspace">Risk workspace</a><a href="#ecg-simulator">ECG simulator</a><a href="#methodology">Methodology</a><a href="#guide">User guide</a></nav>
     <div class="privacy-pill"><span class="privacy-dot"></span> NO DATA SAVED</div>
   </header>
 
@@ -32,6 +33,26 @@
         <p class="intro-text">An inspectable screening-model sandbox for exploring structured inputs, standardization, and decision thresholds.</p>
       </div>
       <div class="version-stamp"><span class="stamp-icon" aria-hidden="true">✳</span><span>STUDENT PROTOTYPE<strong>DEMO MODEL · v0.1</strong></span></div>
+    </section>
+
+    <section class="ecg-simulator" id="ecg-simulator" aria-labelledby="ecg-title">
+      <div class="ecg-heading">
+        <div><p class="eyebrow">INTERACTIVE DEMONSTRATION</p><h2 id="ecg-title">ECG &amp; heart-rate simulator</h2><p>Explore how a repeating waveform changes as the simulated rate changes.</p></div>
+        <span class="simulation-badge"><i></i> SIMULATED SIGNAL</span>
+      </div>
+      <div class="ecg-display">
+        <div class="ecg-readout"><span class="readout-label">SIMULATED HEART RATE</span><div><output id="heart-rate-display" for="heart-rate-slider">72</output><span class="bpm-unit">BPM</span></div><span class="readout-caption">Illustrative rate control</span></div>
+        <div class="ecg-plot-wrap">
+          <canvas id="ecg-canvas" width="960" height="220" role="img" aria-label="Animated illustrative ECG-style waveform, not a measured heart signal">ECG-style simulation trace.</canvas>
+          <div class="wave-key"><span><i class="wave-key-line"></i> Simulated waveform</span><span class="wave-key-note">Illustration only · no sensor input</span></div>
+        </div>
+      </div>
+      <div class="ecg-controls">
+        <button class="ecg-toggle" id="ecg-toggle" type="button" aria-pressed="true"><span id="ecg-toggle-icon" aria-hidden="true">Ⅱ</span><span id="ecg-toggle-label">Pause simulation</span></button>
+        <label class="rate-control" for="heart-rate-slider"><span>SIMULATION RATE</span><input id="heart-rate-slider" type="range" min="40" max="180" step="1" value="72" aria-describedby="ecg-rate-help"><output id="heart-rate-value" for="heart-rate-slider">72 BPM</output></label>
+        <span id="ecg-rate-help" class="rate-hint">Adjust from 40–180 BPM to change the display speed.</span>
+      </div>
+      <p class="ecg-disclaimer"><strong>Educational visualization only.</strong> This generated ECG-style graph is not a real ECG, medical measurement, diagnostic result, or monitoring tool.</p>
     </section>
 
     <section class="workspace" id="workspace" aria-label="Risk assessment workspace">
@@ -107,7 +128,7 @@
 
     <section class="guide-section" id="guide">
       <div class="guide-title"><p class="eyebrow">04 / QUICK START</p><h2>Student user guide</h2><p>Use fictional/example values to explore the interface and model concepts.</p></div>
-      <div class="guide-steps"><article><span>1</span><div><strong>Choose an example</strong><p>Select a low- or high-risk fictional preset, or fill all 13 input fields.</p></div></article><article><span>2</span><div><strong>Run the demo</strong><p>Review the score and its corresponding label at the current threshold. It is illustrative only.</p></div></article><article><span>3</span><div><strong>Explore the cutoff</strong><p>Move τ and watch the label change; the score stays the same. No recall metric is estimated here.</p></div></article><article><span>4</span><div><strong>Inspect &amp; reset</strong><p>Review approximate Z-scores and preprocessing notes. Reset clears all visible values and results.</p></div></article></div>
+      <div class="guide-steps"><article><span>1</span><div><strong>Choose an example</strong><p>Select a low- or high-risk fictional preset, or fill all 13 input fields.</p></div></article><article><span>2</span><div><strong>Run the demo</strong><p>Review the score and its corresponding label at the current threshold. It is illustrative only.</p></div></article><article><span>3</span><div><strong>Explore the cutoff</strong><p>Move τ and watch the label change; the score stays the same. No recall metric is estimated here.</p></div></article><article><span>4</span><div><strong>Try the ECG simulation</strong><p>Adjust the simulated BPM and pause or resume the generated trace. It is not measured from a person.</p></div></article><article><span>5</span><div><strong>Inspect &amp; reset</strong><p>Review approximate Z-scores and preprocessing notes. Reset clears the intake and results.</p></div></article></div>
       <div class="guide-foot"><span>LOCAL RUN</span><code>npm start</code><span class="guide-dot">·</span><span>TESTS</span><code>npm test</code><span class="guide-dot">·</span><a href="/README.md">Full setup &amp; data dictionary ↗</a></div>
     </section>
   </main>

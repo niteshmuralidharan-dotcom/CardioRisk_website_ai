@@ -7,6 +7,7 @@ Build an interactive academic proof-of-concept for CardioRisk CDS, Department of
 - Capture all 13 Cleveland-schema features in five domains: demographic, hemodynamic, lipid, metabolic, and cardiac/exercise stress.
 - Validate numeric ranges and categorical values on the server, return readable field errors, and expose low-risk/high-risk fictional presets, threshold control, submit/infer, and reset.
 - Display a probability, threshold-based demo tier, standardization diagnostics, active demo pipeline, methodology, evaluation trade-offs, and future research directions.
+- Add an interactive generated ECG-style waveform and simulated heart-rate readout, with rate adjustment and pause/resume controls. Identify the graph as synthetic, not measured, and not suitable for monitoring or diagnosis.
 - Layout adapts to phones/tablets with accessible labels and keyboard operation.
 
 ## Safety, data, and model integrity

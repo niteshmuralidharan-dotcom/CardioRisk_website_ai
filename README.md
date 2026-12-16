@@ -78,11 +78,15 @@ Lowering a threshold can reduce misses while increasing false alarms. This demo 
 
 `GET /health` returns readiness only. `POST /predict` accepts JSON with the 13 feature keys and optional `threshold` (0.05–0.95). Invalid/missing fields return HTTP 400 with field-level errors. Requests are processed in memory and discarded; the implementation has no logging of submitted body, DB, cookies, or storage. Do not put identifiable or actual patient information into the app.
 
+## ECG and heart-rate simulation
+
+The page includes a generated ECG-style P–QRS–T trace and a simulated rate readout. Move the **Simulation rate** slider to adjust the display between 40 and 180 BPM, and use **Pause simulation** / **Resume simulation** to control the animation. This is a synthetic educational visualization only: it has no sensor input, does not show a person's ECG or heart rate, and must not be used for health monitoring or medical decisions.
+
 ## Files
 
 - `server.js`: HTTP routes, defensive validation, and illustrative score.
 - `Dockerfile`: production container for the stateless Node app (`/health` readiness route).
-- `public/`: responsive UI, client behavior, and route manifest.
+- `public/`: responsive UI, client behavior, route manifest, and generated ECG waveform function.
 - `ml/train_model.py`: optional leakage-aware scikit-learn training demonstration.
 - `tests/`: unit and HTTP API tests.
 - `requirements.md`, `architecture.md`: product and design record.
